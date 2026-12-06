@@ -15,6 +15,7 @@ import { recordSpin } from './lib/leaderboard';
 import { claimFreeSpins } from './lib/freeSpins';
 import ReaperRunner from './components/ReaperRunner';
 import MintPage from './components/MintPage';
+import LaunchPage from './components/LaunchPage';
 
 
 export default function App() {
@@ -175,10 +176,12 @@ useEffect(() => {
             <button className={page === 'spin' ? 'active' : ''} onClick={() => setPage('spin')}>Spin</button>
             <button className={page === 'games' ? 'active' : ''} onClick={() => setPage('games')}>Games</button>
             <button className={page === 'about' ? 'active' : ''} onClick={() => setPage('about')}>About</button>
-            <button className={page === 'mint' ? 'active' : ''} onClick={() => setPage('mint')}>Mint</button>
+           <button className={page === 'mint' ? 'active' : ''} onClick={() => setPage('mint')}>Mint</button>
+<button className={page === 'launch' ? 'active' : ''} onClick={() => setPage('launch')}>Launch</button>
           </nav>
          <div className="header-right">
   {page === 'spin' && <span className="beta-chip">Lucky Spins · Beta</span>}
+  {page === 'launch' && <LaunchPage onGoToAbout={() => setPage('about')} />}
   {connected && <span className="ticket-badge">🎟 {tickets}</span>}
   <ConnectButton />
 </div>
